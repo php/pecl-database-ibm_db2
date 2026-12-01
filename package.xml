@@ -44,10 +44,10 @@
   <email>tessus@php.net</email>
   <active>yes</active>
  </helper>
- <date>2025-10-30</date>
+ <date>2026-12-01</date>
  <time>05:15:47</time>
  <version>
-  <release>2.3.1</release>
+  <release>2.3.2</release>
   <api>2.0.1</api>
  </version>
  <stability>
@@ -56,10 +56,11 @@
  </stability>
  <license>Apache License 2.0</license>
  <notes>
-  - Try to use out_length for bound character columns when smaller than strlen.
-    This is to work around an issue on IBM i where SQL/CLI returns garbage after out_length.
-    Note that strlen is still used to keep existing behaviour with nulls in strings;
-    binary bound columns are also not affected.
+  - Initial support for PHP 8.6
+  - Initial support for PIE
+  - Updated CI
+  - Trusted context options no longer trigger Function Sequence Error on IBM i
+  - Fix docref printf specification so Db2 errors with % don't crash on IBM i
  </notes>
  <contents>
   <dir name="/">
