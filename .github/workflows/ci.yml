@@ -86,7 +86,7 @@ jobs:
           export IBM_DB2_TEST_SKIP_CONNECT_FAILURE=0
           export DB2CLIINIPATH=$PWD
           export REPORT_EXIT_STATUS=1
-          php run-tests.php -P --show-diff tests
+          php run-tests.php -P -j1 --show-diff tests
       - name: Verify package
         run: pecl package-validate
       - name: Verify XML and header version are in sync
