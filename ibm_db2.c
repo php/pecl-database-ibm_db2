@@ -7523,6 +7523,7 @@ PHP_FUNCTION(db2_last_insert_id)
         
         last_id = emalloc( MAX_IDENTITY_DIGITS );
         if (!last_id) {
+            efree(last_id);
             RETURN_NULL();
         }
         /* get a new statement handle */
@@ -7555,10 +7556,11 @@ PHP_FUNCTION(db2_last_insert_id)
 
         /* Returning last insert ID (if any), or otherwise NULL */
         if (last_id[0] != '\0') {
-            ZEND_RETURN_STRING(last_id, 0);
+            RETVAL_STRING(last_id);
         } else {
-            RETURN_NULL();
+            RETVAL_NULL();
         }
+        efree(last_id);
     }
 }
 /* }}} */
